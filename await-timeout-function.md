@@ -1,4 +1,6 @@
-`function timeout(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms))
+```
+function timeout(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms))}}}
 }
-await Promise.all([timeout(3000)])`
+await Promise.all([timeout(3000)])
+```
