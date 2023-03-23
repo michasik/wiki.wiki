@@ -6,6 +6,17 @@ https://brew.sh/index_pl
 ## iTerm
 https://iterm2.com/features.html
 
+## Docker
+https://docs.docker.com/desktop/install/mac-install/
+login: jp2gmd
+
+## Slack
+https://slack.com/downloads/mac
+
+## Postman
+https://www.postman.com/downloads/
+login: mlukasik@divante.pl
+
 ## VSCode
 **First of all - sign in with github - it all should be set up.**
 
@@ -79,4 +90,8 @@ https://iterm2.com/features.html
 }
 ```
 
+## Personal
+### Legimi for Kindle
+### Zoom
+### Skype
 
