@@ -23,4 +23,57 @@ https://iterm2.com/features.html
  - - -
  - PostCSS Language Support https://marketplace.visualstudio.com/items?itemName=csstools.postcss
 
+### snippets:
+ - setup new SFC:
+```
+{
+    "New File": {
+        "prefix": "stp",
+        "body": [
+            "<template>",
+                "\t<div></div>",
+            "</template>",
+            "",
+            "<script lang=\"ts\" setup>",
+            "</script>",
+            "",
+            "<style lang=\"scss\" scoped>",
+            "</style>"
+        ]
+    }
+}
+```
+ - props with default:
+```
+{
+	"Props with defaults (script setup)": {
+		"prefix": "pwd",
+		"body": [
+			"interface Props {",
+				"\tcontent: Record<string, any>",
+			"}",
+			"",
+			"withDefaults(defineProps<Props>(), {",
+				"\tcontent: () => ({}),",
+			"})",
+		]
+	}
+}
+```
+ - cucumber step:
+```
+{
+	"New test stepe": {
+		"scope": "javascript,typescript",
+		"prefix": "step",
+		"body": [
+			"And('', () => {",
+			"  ",
+			"})"
+		],
+		"description": "Creates basic cucumber step"
+	}
+}
+```
+
 
