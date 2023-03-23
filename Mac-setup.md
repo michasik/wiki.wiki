@@ -7,7 +7,10 @@ https://brew.sh/index_pl
 https://iterm2.com/features.html
 
 ## VSCode
- - color theme: Dark+ (default dark)
+**First of all - sign in with github - it all should be set up.**
+
+### color theme: 
+ - Dark+ (default dark)
 
 ### extensions:
  - Vue Language Features (Volar) https://marketplace.visualstudio.com/items?itemName=Vue.volar
