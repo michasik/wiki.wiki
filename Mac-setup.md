@@ -10,7 +10,10 @@ https://formulae.brew.sh/formula/node#default
 https://github.com/nvm-sh/nvm
 
 ## iTerm
-https://iterm2.com/features.html
+### terminal (iTerm) https://iterm2.com/features.html
+### oh-my-zsh https://ohmyz.sh/#install
+### theme https://github.com/romkatv/powerlevel10k#oh-my-zsh
+### auto suggestions https://github.com/zsh-users/zsh-autosuggestions/blob/master/INSTALL.md
 
 ## Docker
 https://docs.docker.com/desktop/install/mac-install/
@@ -25,6 +28,9 @@ login: mlukasik@divante.pl
 
 ## VSCode
 **First of all - sign in with github - it all should be set up.**
+
+### code in shell
+https://code.visualstudio.com/docs/setup/mac#_launching-from-the-command-line
 
 ### color theme: 
  - Dark+ (default dark)
