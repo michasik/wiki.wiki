@@ -4,8 +4,10 @@
 https://brew.sh/index_pl
 
 ## Node
+https://formulae.brew.sh/formula/node#default
 
 ## nvm
+https://github.com/nvm-sh/nvm
 
 ## iTerm
 https://iterm2.com/features.html
