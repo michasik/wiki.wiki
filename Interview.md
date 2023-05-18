@@ -79,7 +79,7 @@ cat.sleep();
 > what is it?
 > what is it in the browser?
 
-5. Lexical environment
+5. Lexical environment + closures
 
 _global scope_
 
@@ -103,3 +103,139 @@ function fn() {
 fn()
 console.log('baz: ', nb, str)
 ```
+
+> closure
+_a closure gives you access to an outer function's scope from an inner function_
+
+***
+
+### Async JS
+1. event loop
+2. promises / try-catch / async/await
+
+***
+
+### TypeScript
+1. What is the main goal of TS?
+
+_to enable STATIC typing_
+
+2. what are the types of typing?
+
+_explicit: let name: string;_
+
+_implicit: let name = 'John';_
+
+> what if I don't want typing
+
+_type any should be used_
+
+> can object be implicit typed?
+
+_yes, but better to use interfaces or types_
+
+> what are those? what's the diff?
+
+_declares structure and types of the object_
+
+_syntax is diff; types cannot be changed after declared_
+
+> can interfaces be inherited?
+
+_can be extended_
+
+3. If there are datatypes in pure JS are there any other types added by TS?
+
+_any, unknown, never, void_
+
+4. How to make optional property?
+
+_by adding question mark:_
+```
+interface Obj {
+  id: number
+  name?: string
+}
+```
+
+5. what are union types?
+```
+function fn(id: string | number) {
+  console.log(id.toUpperCase())
+}
+```
+
+***
+
+### VUE + NUXT
+
+1. how Vue works under the hood (in general)?
+
+_virtual DOM_
+
+HTML:
+```
+<div>Hello</div>
+```
+
+_vue takes HTML and run render function on it to create Virtual DOM Node_
+
+_VNode (plain JS object):_
+```
+{
+  tag: "div",
+  children: [
+    {
+      text: "Hello"
+    }
+  ]
+}
+```
+
+_changes in the app creates a new VNode that is compared with the old one to update the actual DOM in the most efficient way_
+
+2. What are vue directives?
+
+_let us manipulate the DOM (v-if, v-model, v-show etc.)_
+
+> v-model
+
+_two-way data binding_
+
+```
+<input v-model="data" />
+
+const data = ref("Hi")
+```
+
+> v-model is short for what?
+
+_v-bind + emit_
+```
+<component v-model="value" />
+// same as:
+<component
+  :modelValue="value"
+  @update:modelValue="value = $event"
+/>
+```
+
+> diff between v-if and v-show
+
+3. Composition API: Lifecycle Hooks
+
+* beforeCreate
+* created
+* beforeMount
+* mounted
+* beforeUpdate
+* updated
+* beforeUnmount
+* unmounted
+
+> SSR
+#more: https://vuejs.org/guide/scaling-up/ssr.html#what-is-ssr
+_returns HTML that is hydrated on the client_
+
+4. Nuxt js
+#more: https://nuxt.com/docs
