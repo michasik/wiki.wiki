@@ -1,6 +1,13 @@
 # JavaScript
 ## Basics
 
+0. How to define variable in JS?
+_using a keyword var, let, const_
+> what is the diff between all of them
+_only var is hoisted_
+_let can be reassigned_
+_cont cannot be reassigned_
+
 1. What does it mean that JS is dynamically typed?
 
 _That the type is checked in runtime_
@@ -56,7 +63,7 @@ _definning sleep method after defining cat doesn't matter_
 _answer:_
 ```
 function Animal(name) {
-	this.name = name
+  this.name = name
 }
 
 const cat = new Animal('Harold');
@@ -66,4 +73,33 @@ Animal.prototype.sleep = function () {
 };
 
 cat.sleep();
+```
+
+4. `this` keyword
+> what is it?
+> what is it in the browser?
+
+5. Lexical environment
+
+_global scope_
+
+_local scope_
+
+_block scope_
+
+example:
+```
+let nb = 1
+var str = 'hi'
+function fn() {
+  let nb = 2
+  if (true) {
+    let nb = 3
+    var str = 'hello'
+    console.log('foo: ', nb, str)
+  }
+  console.log('bar: ', nb, str)
+}
+fn()
+console.log('baz: ', nb, str)
 ```
