@@ -50,6 +50,8 @@ _all of the non-primitive inherit from object_
 
 > What is it?
 
+_prototypes_
+
 > Given the code below, will we see log or error in the console:
 ```
 function Animal() {}
