@@ -387,6 +387,12 @@ DRAWBACKS:
 
 ## e2e testing
 
+1. What is E2E testing?
+
+_E2E testing is a way to test your app just like the end-user is going to use it. With E2E tests, we can ensure that the flow of the application and user interface (UI) behave as expected. By simulating real-life scenarios, we can cover the critical paths. This has two main benefits:_
+ * We get quick feedback about whether we broke something when developing a new feature or fixing a bug.
+ * We save some time for the testers to test the same basic path again.
+
 # Design Patterns:
 
 - Singleton (Creational)
