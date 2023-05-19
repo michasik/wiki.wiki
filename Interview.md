@@ -119,54 +119,7 @@ _a closure gives you access to an outer function's scope from an inner function_
 ***
 
 ## Async JS
-1. promises / try-catch / async/await
-
-```
-(async () => {
-  const start = new Date().getTime()
-  console.log('start -> 0')
-
-  function timeout(ms: number) {
-    return new Promise(resolve => setTimeout(resolve, ms))
-  }
-  
-  const getUser = async(id: 1 | 2 | 3): Promise<string> => {
-    const users = {
-      1: "John",
-      2: "Tom",
-      3: "Mike",
-    }
-
-    await Promise.resolve(timeout(1000)) // simulates API call delay
-
-    return users[id]
-  }
-
-  const john = await getUser(1)
-  console.log(john)
-
-  const end = new Date().getTime()
-  console.log('end ', end - start)
-})();
-```
-
-> replace middle awaits with this - what will happen, what the delay will be?:
-```
-  const john = await getUser(1)
-  const tom = await getUser(2)
-  console.log(john)
-  console.log(tom)
-```
-
-> how to fix that? 
-```
-  const john = getUser(1)
-  const tom = getUser(2)
-  const mike = getUser(3)
-  await Promise.all([john, tom, mike]).then(console.log)
-```
-
-2. event loop
+1. event loop
 
 > call stack; inside browser console run below, what would be the result?
 ```
@@ -220,6 +173,53 @@ _first, third, second_
  * `console.log(third)` is pushed to the `call stack` and completes
  * here we come to the end of the script, so `main()` frees up the `call stack`
  * `console.log(second)` is pushed to the `call stack` and completes
+
+2. promises / try-catch / async/await
+
+```
+(async () => {
+  const start = new Date().getTime()
+  console.log('start -> 0')
+
+  function timeout(ms: number) {
+    return new Promise(resolve => setTimeout(resolve, ms))
+  }
+  
+  const getUser = async(id: 1 | 2 | 3): Promise<string> => {
+    const users = {
+      1: "John",
+      2: "Tom",
+      3: "Mike",
+    }
+
+    await Promise.resolve(timeout(1000)) // simulates API call delay
+
+    return users[id]
+  }
+
+  const john = await getUser(1)
+  console.log(john)
+
+  const end = new Date().getTime()
+  console.log('end ', end - start)
+})();
+```
+
+> replace middle awaits with this - what will happen, what the delay will be?:
+```
+  const john = await getUser(1)
+  const tom = await getUser(2)
+  console.log(john)
+  console.log(tom)
+```
+
+> how to fix that? 
+```
+  const john = getUser(1)
+  const tom = getUser(2)
+  const mike = getUser(3)
+  await Promise.all([john, tom, mike]).then(console.log)
+```
 
 ***
 
