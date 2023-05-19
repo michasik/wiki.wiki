@@ -3,22 +3,28 @@
 ## Basics
 
 0. How to define variable in JS?
+
 _using a keyword var, let, const_
 > what is the diff between all of them
+
 _only var is hoisted_
+
 _let can be reassigned_
+
 _cont cannot be reassigned_
 
 1. What does it mean that JS is dynamically typed?
 
-_That the type is checked in runtime_
+_That the type is checked in runtime. _
 _We can overwrite variable with diff type value, ie:_
 ```
 let id = 123; // here it's a number
 id = '234'; // here it's a string
 ```
 > diff between dynamically typed and static typed / what is static typed lang?
+
 _example -> typescript_
+
 _We cannot overwrite variable with any other type_
 
 2. What are the data types in JS?
