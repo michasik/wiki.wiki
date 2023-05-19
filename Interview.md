@@ -117,8 +117,7 @@ _a closure gives you access to an outer function's scope from an inner function_
 ***
 
 ## Async JS
-1. event loop
-2. promises / try-catch / async/await
+1. promises / try-catch / async/await
 
 ```
 (async () => {
@@ -164,6 +163,61 @@ _a closure gives you access to an outer function's scope from an inner function_
   const mike = getUser(3)
   await Promise.all([john, tom, mike]).then(console.log)
 ```
+
+2. event loop
+
+> call stack; inside browser console run below, what would be the result?
+```
+function foo() {
+  throw new Error("error...")
+}
+
+function bar() {
+  foo()
+}
+
+function baz() {
+  bar()
+}
+
+baz()
+```
+_stack trace_
+
+> given the code below - show the order of clgs:
+
+```
+console.log('first')
+setTimeout(function() {
+  console.log('second')
+}, 1000);
+console.log('third')
+```
+
+_first, third, second_
+
+> what about when timeout is set to 0?
+
+```
+console.log('first')
+setTimeout(function() {
+  console.log('second')
+}, 0);
+console.log('third')
+```
+
+_first, third, second_
+
+> why? if js is single threaded how come it magically console `third` and then `second`?
+
+ * the script is run, let's say `main()` so it's pushed to the call stack
+ * `console.log(first)` is pushed to `call stack` and completes (sync code)
+ * `setTimeout` is pushed to the `call stack` and moved to `webapis thread` where actual timer is run
+ * because it was set to `zero` it we be pushed to the `task queue` immediately
+ * event loop is constantly observing `call stack` and `task queue`. When `call stack` is empty the `callback` from `task queue` is pushed there
+ * `console.log(third)` is pushed to the `call stack` and completes
+ * here we come to the end of the script, so `main()` frees up the `call stack`
+ * `console.log(second)` is pushed to the `call stack` and completes
 
 ***
 
@@ -285,12 +339,51 @@ _v-bind + emit_
 * beforeUnmount
 * unmounted
 
-> SSR
+4. SSR
 #more: https://vuejs.org/guide/scaling-up/ssr.html#what-is-ssr
+
 _returns HTML that is hydrated on the client_
 
+> why SSR? advantages and disadvantages?
+
+PLUS:
+ * faster time-to-content - fully rendered page is sent and some data fetching might happen on the server (usually faster connection to the DB)
+ * better SEO
+
+DRAWBACKS:
+ * more load on the server
+ * complex build and deployment setup - ssr needs node server
+
+> SSR vs SSG (static site generation)
+
+ * SSG has the same performance characteristics
+ * BUT as name suggests it's for STATIC pages, when data is known at build and won't change - if data changes then new build + deploy is needed
+
+> component lifecycle hooks for SSR
+
+ * beforeCreate
+ * created
+
+> SSR errors / hydration mismatch - what are the reasons?
+
+ * invalid HTML like `<p><div>hi</div></p>`
+ * data used for rendering contains randomly generated values - same app runs twice, so it will have two diff outcomes
+ * server and client are in a different timezone
+
 4. Nuxt js
-#more: https://nuxt.com/docs
+
+> what is it?
+ * **File-based routing**: define routes based on the structure of your pages/directory. This can make it easier to organize your application and avoid the need for manual route configuration.
+ * **Code splitting**: Nuxt automatically splits your code into smaller chunks, which can help reduce the initial load time of your application.
+ * **Server-side rendering out of the box**: Nuxt comes with built-in SSR capabilities, so you don't have to set up a separate server yourself.
+ * **Auto-imports**: write Vue composables and components in their respective directories and use them without having to import them with the benefits of tree-shaking and optimised JS bundles.
+ * **Data-fetching utilities**: Nuxt provides composables to handle SSR-compatible data fetching as well as different strategies.
+ * **Zero-config TypeScript support**: write type-safe code without having to learn TypeScript with our auto-generated types and tsconfig.json
+ * **Configured build tools**: we use [Vite](https://vitejs.dev/) by default to support hot module replacement (HMR) in development and bundling your code for production with best-practices baked-in.
+
+# Testing
+
+## e2e testing
 
 # Design Patterns:
 
