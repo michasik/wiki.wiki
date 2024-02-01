@@ -220,6 +220,21 @@ _first, third, second_
   const mike = getUser(3)
   await Promise.all([john, tom, mike]).then(console.log)
 ```
+---
+
+3. Incrementation
+
+```
+var i = 145
+
+console.log(i++) // return then increment
+console.log(i)
+
+i = 145
+
+console.log(--i) // decrement then return
+console.log(i)
+```
 
 ***
 
