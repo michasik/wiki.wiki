@@ -14,6 +14,7 @@ https://github.com/nvm-sh/nvm
 ### oh-my-zsh https://ohmyz.sh/#install
 ### theme https://github.com/romkatv/powerlevel10k#oh-my-zsh
 ### auto suggestions https://github.com/zsh-users/zsh-autosuggestions/blob/master/INSTALL.md
+### proper key bindings https://apple.stackexchange.com/questions/136928/using-alt-cmd-right-left-arrow-in-iterm
 
 ## Docker
 https://docs.docker.com/desktop/install/mac-install/
