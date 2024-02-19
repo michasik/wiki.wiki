@@ -569,7 +569,7 @@ _answer:_
 8. Memory leaks:
 > desired: when the app doesn't automatically free the memory thus app consume it more and more up to the point of app crash; might happen when event listeners are not removed OR when an external package is not unmounted; can be found through periodically monitoring the app; with SSR can be found on server monitoring;
 
-# code samples
+## code samples
 1. event loop
 ```
 console.log(1)
