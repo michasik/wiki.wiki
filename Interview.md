@@ -581,3 +581,21 @@ setTimeout(() => {
 console.log(3)
 ```
 > desired: call stack; web apis; callback queue;
+
+2. composables shares state
+```
+export composable = () => {
+  const counter = ref(1)
+  return { counter }
+}
+
+// componentA.vue
+{{ counter }}
+const { counter } = useComoposable()
+
+
+// componentB.vue
+{{ counter }}
+// {{ counter++ }}
+const { counter } = useComoposable()
+```
