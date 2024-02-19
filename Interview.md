@@ -466,40 +466,116 @@ _E2E testing is a way to test your app just like the end-user is going to use it
 ## tech stack
 1. CMS
 > desired: Storyblok
+
 _answer:_ 
+
 2. eCommerce platform
+
 > desired: Commercetools
+
 _answer:_ 
+
 3. testing
 3.1. e2e
+
 > desired: playwright or cypress
+
 _answer:_ 
+
 3.2. unit
+
 _answer:_ 
+
 3.3. other
+
 _answer:_ 
+
 4. caching frontend
+
 > desired: redis + cloudflare
+
 _answer:_ 
 
 ## Vue
+
 1. how does Vue update a template
+
 > desired: virtual DOM; vnodes; comparison of vDom and actual DOM and update just the new part;
+
 _answer:_ 
 
 2. state management in Vue
+
 > desired: props (parent -> child); events (child -> parents); provide/inject (grandparent -> child); composables with shared state (ref/reactive above the export); Pinia; Event Bus;
+
 _answer:_ 
 
 3. directives
 3.1. what is it?
+
 > desired: special HTML attributes with the prefix v- that give the HTML tag extra functionality
+
 _answer:_
+
 3.2. examples:
+
 _answer:_
+
 3.3. v-model - how does it work?
+
 > desired: v-bind + v-on
+
 _answer:_
+
 3.4. defineModel() 
+
 > desired:
+// Child.vue
 const model = defineModel()
+// some action on the model, ie. model.value = newVal
+
+// Parent.vue
+<Child v-model="count" />
+
+_answer:_
+
+4. Lifecycle hooks
+> desired:
+setup
+onBeforeCreate -> server in Nuxt
+onCreated -> server in Nuxt
+onBeforeMount
+onMounted
+onBeforeUpdate
+onUpdated
+onBeforeUnmount
+onUnmounted
+
+_answer:_
+
+5. <keep-alive>
+
+> desired:
+it's a built in component with additional hooks - "onActivated" (called on initial mount and every time it is re-inserted from the cache) and "onDeactivated"
+
+_answer:_
+
+6. Nuxt advantages and disadvantages
+> desired: SEO; faster loading time; more heavy on server side; easier to find out about memory leaks;
+
+7. SSR / CSR / SSG
+> desired: SSG requires build to update content
+
+8. Memory leaks:
+> desired: when the app doesn't automatically free the memory thus app consume it more and more up to the point of app crash; might happen when event listeners are not removed OR when an external package is not unmounted; can be found through periodically monitoring the app; with SSR can be found on server monitoring;
+
+# code samples
+1. event loop
+```
+console.log(1)
+setTimeout(() => {
+  console.log(2)
+}, 0);
+console.log(3)
+```
+> desired: call stack; web apis; callback queue;
