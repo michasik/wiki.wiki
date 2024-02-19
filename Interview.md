@@ -460,3 +460,46 @@ _E2E testing is a way to test your app just like the end-user is going to use it
         Finite State Machines
 
 
+---
+# INTERVIEW TEMPLATE
+
+## tech stack
+1. CMS
+> desired: Storyblok
+_answer:_ 
+2. eCommerce platform
+> desired: Commercetools
+_answer:_ 
+3. testing
+3.1. e2e
+> desired: playwright or cypress
+_answer:_ 
+3.2. unit
+_answer:_ 
+3.3. other
+_answer:_ 
+4. caching frontend
+> desired: redis + cloudflare
+_answer:_ 
+
+## Vue
+1. how does Vue update a template
+> desired: virtual DOM; vnodes; comparison of vDom and actual DOM and update just the new part;
+_answer:_ 
+
+2. state management in Vue
+> desired: props (parent -> child); events (child -> parents); provide/inject (grandparent -> child); composables with shared state (ref/reactive above the export); Pinia; Event Bus;
+_answer:_ 
+
+3. directives
+3.1. what is it?
+> desired: special HTML attributes with the prefix v- that give the HTML tag extra functionality
+_answer:_
+3.2. examples:
+_answer:_
+3.3. v-model - how does it work?
+> desired: v-bind + v-on
+_answer:_
+3.4. defineModel() 
+> desired:
+const model = defineModel()
