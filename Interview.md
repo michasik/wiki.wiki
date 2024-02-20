@@ -571,6 +571,9 @@ _answer:_
 8. Memory leaks:
 > desired: when the app doesn't automatically free the memory thus app consume it more and more up to the point of app crash; might happen when event listeners are not removed OR when an external package is not unmounted; can be found through periodically monitoring the app; with SSR can be found on server monitoring;
 
+9. diff between useFetch, useAsyncData, $fetch
+> desired: ...
+
 ## code samples
 1. event loop
 ```
@@ -598,4 +601,32 @@ const { counter } = useComoposable()
 {{ counter }}
 // {{ counter++ }}
 const { counter } = useComoposable()
+```
+
+3. implement refetch on 401 with fresh token
+```
+try {
+      const response = await $fetch(url, {
+        method,
+        body: payload,
+        headers,
+        retry: 1,
+        retryStatusCodes: [ 401 ],
+        async onRequest({ options }) {
+          options.headers = {
+            Authorization: `Bearer ${await getToken()}`
+          }
+        },
+        async onResponseError({ response }) {
+          if (response.status === 401) {
+            await getToken({ forceFresh: true })
+          }
+        },
+      })
+      return [ response, undefined ]
+    } catch (error: unknown) {
+      const err = JSON.parse(JSON.stringify(error.data))
+      console.log('useApi() err: ', err)
+      return [ undefined, err ]
+    }
 ```
